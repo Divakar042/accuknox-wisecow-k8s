@@ -1,44 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-SRVPORT=4499
-RSPFILE=response
-
-rm -f "$RSPFILE"
-mkfifo "$RSPFILE"
-
-get_api() {
-    read -r line
-    echo "$line"
-}
-
-handleRequest() {
-    get_api
-    mod=$(fortune)
-
-    cat <<EOF > "$RSPFILE"
-HTTP/1.1 200
-
-<pre>$(cowsay "$mod")</pre>
-EOF
-}
-
-prerequisites() {
-    command -v cowsay >/dev/null 2>&1 &&
-    command -v fortune >/dev/null 2>&1 &&
-    command -v nc >/dev/null 2>&1 || {
-        echo "Install prerequisites: cowsay, fortune-mod, netcat." >&2
-        exit 1
-    }
-}
-
-main() {
-    prerequisites
-    echo "Wisdom served on port=$SRVPORT..."
-
-    while true; do
-        cat "$RSPFILE" | nc -lN "$SRVPORT" | handleRequest
-        sleep 0.01
-    done
-}
-
-main
+echo "Starting Wisecow HTTP server on port 4499..."
+exec python3 /opt/wisecow/server.py
