@@ -8,7 +8,7 @@ RUN apt-get update \
        fortune-mod \
        fortunes-min \
        netcat-openbsd \
-       python3-minimal \
+       python3 \
        ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
     && ln -s /usr/games/cowsay /usr/local/bin/cowsay \
