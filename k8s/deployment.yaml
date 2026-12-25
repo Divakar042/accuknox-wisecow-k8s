@@ -18,7 +18,7 @@ spec:
       containers:
         - name: wisecow
           # The CI workflow replaces this with the published commit-SHA image.
-          image: docker.io/DOCKERHUB_USERNAME/wisecow:latest
+          image: docker.io/divakar042/wisecow:latest
           imagePullPolicy: Always
           ports:
             - name: http
