@@ -17,8 +17,9 @@ RUN apt-get update \
 WORKDIR /opt/wisecow
 
 COPY wisecow.sh /opt/wisecow/wisecow.sh
+COPY server.py /opt/wisecow/server.py
 
-RUN chmod 0755 /opt/wisecow/wisecow.sh \
+RUN chmod 0755 /opt/wisecow/wisecow.sh /opt/wisecow/server.py \
     && chown -R 10001:10001 /opt/wisecow
 
 EXPOSE 4499
