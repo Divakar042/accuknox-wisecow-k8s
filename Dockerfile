@@ -6,6 +6,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        cowsay \
        fortune-mod \
+       fortunes-min \
        netcat-openbsd \
        ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
