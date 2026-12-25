@@ -1,0 +1,16 @@
+# Local certificates and credentials
+local-tls/
+*.key
+*.pem
+.env
+.env.*
+kubeconfig
+*.kubeconfig
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Logs
+*.log
