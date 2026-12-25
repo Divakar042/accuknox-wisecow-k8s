@@ -8,18 +8,19 @@ RUN apt-get update \
        fortune-mod \
        netcat-openbsd \
        ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && ln -s /usr/games/cowsay /usr/local/bin/cowsay \
+    && ln -s /usr/games/fortune /usr/local/bin/fortune
 
 WORKDIR /opt/wisecow
 
 COPY wisecow.sh /opt/wisecow/wisecow.sh
 
 RUN chmod 0755 /opt/wisecow/wisecow.sh \
-    && ln -s /usr/games/cowsay /usr/local/bin/cowsay \
-    && ln -s /usr/games/fortune /usr/local/bin/fortune
+    && chown -R 10001:10001 /opt/wisecow
 
 EXPOSE 4499
 
-USER 10001
+USER 10001:10001
 
 CMD ["/opt/wisecow/wisecow.sh"]
