@@ -40,7 +40,7 @@ This repository contains the Wisecow containerization, Kubernetes deployment, CI
 - [x] Bash system health monitor executed successfully.
 - [x] Python application health checker returned HTTP 200 from the Kubernetes Service.
 - [x] Ingress TLS/HTTPS tested locally using port-forwarding and a self-signed certificate.
-- [ ] Fresh end-to-end GitHub Actions run confirming automatic Kubernetes deployment.
+- [x] Fresh end-to-end GitHub Actions run confirming automatic Kubernetes deployment (run #15: https://github.com/Divakar042/accuknox-wisecow-k8s/actions/runs/52109507845).
 - [ ] Capture final evidence screenshots and complete the assessment walkthrough.
 
 ## 1. Run the application locally
